@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from "react"
 import AOS from 'aos'
 import "aos/dist/aos.css";
-import About from "./Components/About"
-import Contact from "./Components/Contact"
+import About from "./sections/About"
+import Contact from "./sections/Contact"
 import Footer from "./Components/Footer"
-import Header from "./Components/Header"
+import Header from "./sections/Header"
 import Navbar from "./Components/Navbar"
-import Projects from "./Components/Projects"
-import Skills from "./Components/Skills"
+import Projects from "./sections/Projects"
+import Skills from "./sections/Skills"
 import { BsRocket } from "react-icons/bs";
+import useSection from "./hooks/useSection";
 
 function App() {
   const cursorRef = useRef<HTMLDivElement | null>(null)
   const [scroll, setScroll] = useState<boolean>(false)
+  const { activeSection } = useSection()
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -63,11 +65,11 @@ function App() {
         <BsRocket />
       </a>
       <div ref={cursorRef} className="cursor z-[999]" />
-      <Navbar />
+      <Navbar activeSection={activeSection} />
       <Header />
-      <About />
+      <About activeSection={activeSection} />
+      <Skills activeSection={activeSection} />
       <Projects />
-      <Skills />
       <Contact />
       <Footer />
 

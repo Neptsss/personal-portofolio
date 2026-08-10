@@ -1,0 +1,45 @@
+import useTypeWriter from '../hooks/useTypewriter'
+import Section from '../Components/Section'
+import TerminalCard from '../Components/TerminalCard'
+import TerminalText from '../Components/TerminalText'
+
+interface AboutProps {
+    activeSection: string
+}
+
+export default function About({ activeSection }: AboutProps) {
+    const { isDone, displayText, isTyping } = useTypeWriter({
+        text: "cat about.txt",
+        speed: 150,
+        delay: 600, enabled: activeSection === 'about', 
+    })
+    return (
+        <Section
+            title='About'
+            children={
+                <div className="md:max-w-5xl md:mx-auto">
+                    <TerminalCard
+                        children={
+                            <>
+                                <TerminalText command={displayText} type='command' style='md:text-base text-sm' isTyping={isTyping} />
+                                <div className={`grid transition-all duration-300 ease-in-out ${isDone ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                                    <div className='overflow-hidden'>
+                                        <p className='text-white text-left leading-relaxed text-sm md:text-base '>
+                                            I am an Informatics student with a strong passion for software engineering. Equipped with a proven track record of designing and building various web-based systems, I am currently focusing on deepening my expertise in the mobile development ecosystem. I am always enthusiastic about solving problems through code and adapting to new technologies to deliver seamless user experiences.
+                                        </p>
+                                    </div>
+                                </div>
+                                {
+                                    isDone && (
+                                        <TerminalText command='' type='command' style='md:text-base text-sm' />
+                                    )
+                                }
+                            </>
+                        }
+                    />
+                </div>
+            }
+        />
+
+    )
+}

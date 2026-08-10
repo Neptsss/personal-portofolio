@@ -2,7 +2,7 @@ import { useState, useRef,type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa"; 
 
-import Section from './Section';
+import Section from '../Components/Section';
 
 export default function Contact() {
     const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
