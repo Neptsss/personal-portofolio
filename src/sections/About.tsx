@@ -25,7 +25,8 @@ export default function About({ activeSection }: AboutProps) {
                                 <div className={`grid transition-all duration-300 ease-in-out ${isDone ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                                     <div className='overflow-hidden'>
                                         <p className='text-white text-left leading-relaxed text-sm md:text-base '>
-                                            I am an Informatics student with a strong passion for software engineering. Equipped with a proven track record of designing and building various web-based systems, I am currently focusing on deepening my expertise in the mobile development ecosystem. I am always enthusiastic about solving problems through code and adapting to new technologies to deliver seamless user experiences.
+                                            I am an Informatics student passionate about software development, with a particular interest in web and mobile development. I enjoy turning ideas into practical applications and learning through hands-on projects. With experience in web development, I continue to build my skills in both web and mobile development while exploring new technologies and looking for new problems to solve.
+
                                         </p>
                                     </div>
                                 </div>

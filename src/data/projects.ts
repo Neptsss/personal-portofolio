@@ -5,6 +5,7 @@ import paradiseImg from "../assets/image/project/paradise.webp";
 import kepegawaianImg from "../assets/image/project/kepegawaian.webp";
 import gudangImg from "../assets/image/project/gudang.webp";
 import currencyImg from "../assets/image/project/currency.webp";
+import spendwiseImg from "../assets/image/project/spendWise.webp";
 
 export const projects: Project[] = [
     {
@@ -12,7 +13,7 @@ export const projects: Project[] = [
         type: "Website",
         title: "Archive Management",
         slug: "archive_management",
-        desc: "A secure internal archiving system designed to manage client documents and digital records. Due to the sensitive nature of the data, the source code is kept confidential. The system addresses document management needs through CRUD operations, document tagging, automated deadline tracking, and dynamic Excel exports with filtering by date, year, and other criteria.",
+        desc: "An internal archiving system designed to streamline document workflows. The platform manages digital records through CRUD operations, automated deadline tracking, and dynamic Excel exports with date and criteria-based filtering.",
         tech: ["PHP", "JavaScript", "MySQL", "Laravel", "TailwindCSS"],
         feature: [
             "Document Management",
@@ -33,7 +34,7 @@ export const projects: Project[] = [
         type: "Website",
         title: "Paradise Massage",
         slug: "paradise_massage",
-        desc: "A responsive business website developed for a traditional massage service in Yogyakarta. The platform was designed to establish the business's online presence, showcase its services, improve local search visibility, and make it easier for potential customers to get in touch.",
+        desc: "A responsive business profile web application developed to establish a strong online presence for a local wellness service. The platform is optimized for local search visibility (SEO) and designed with an intuitive interface to streamline customer inquiries.",
         tech: ["JavaScript", "TailwindCSS", "React.js"],
         feature: [
             "Responsive Design",
@@ -52,7 +53,7 @@ export const projects: Project[] = [
         type: "Website",
         title: "Employee Management",
         slug: "employee_management",
-        desc: "A private internal employee management system developed collaboratively to manage employee personal data and operational roles. Due to the sensitive nature of the information, the source code is kept confidential. My responsibilities focused on designing the database schema and developing the back-end logic for employee registration and data processing, which was then integrated into the main system interface developed by my teammates.",
+        desc: "A collaborative internal HR system for managing personnel workflows and operational roles. I architected the database schema and engineered the backend logic for employee registration, ensuring seamless integration with the frontend client developed by the team.",
         tech: ["PHP", "JavaScript", "MySQL", "CodeIgniter", "Bootstrap"],
         feature: [
             "Employee Management",
@@ -72,13 +73,13 @@ export const projects: Project[] = [
         type: "Website",
         title: "Warehouse Management",
         slug: "warehouse_management",
-        desc: "A collaborative warehouse management system developed for a school to manage inventory and operational budgets. My role focused on refining the existing system and implementing missing functionalities based on user requirements to create a more complete and seamless workflow.",
+        desc: "An inventory and resource tracking system developed for an educational institution. My role focused on optimizing the existing architecture and implementing missing backend functionality to deliver a seamless end-to-end workflow.",
         tech: ["PHP", "JavaScript", "Laravel", "Bootstrap"],
         feature: [
             "Inventory Management",
             "Budget Tracking",
             "CRUD Operations",
-            "System Refinement"
+            "System Optimization"
         ],
         image: gudangImg,
         link: {
@@ -92,7 +93,7 @@ export const projects: Project[] = [
         type: "Website",
         title: "Currency Dashboard",
         slug: "currency_dashboard",
-        desc: "A private internal financial application developed collaboratively to manage currency exchange operations. Due to the sensitive nature of the financial data and user identities, the source code is kept confidential. My primary responsibility was developing the back-end architecture, including the core currency conversion logic and dynamic exchange rate calculations, which were integrated with the interface developed and debugged by my teammate.",
+        desc: "An internal financial tool designed to streamline currency exchange operations. I engineered the backend architecture, focusing on currency conversion logic and dynamic exchange rate calculations for consistent transaction processing.",
         tech: ["PHP", "JavaScript", "MySQL", "Laravel", "TailwindCSS"],
         feature: [
             "Currency Conversion",
@@ -103,6 +104,25 @@ export const projects: Project[] = [
         link: {
             demo: "",
             github: ""
+        }
+    },
+
+    {
+        id: 6,
+        type: "Mobile",
+        title: "SpendWise",
+        slug: "spendwise",
+        desc: "A clean, offline-first personal finance tracker built to monitor daily income and expenses. Developed with a strong focus on seamless UI/UX, featuring smart date grouping, dynamic category filtering, and local data management using SQLite.",
+        tech: ["Flutter", "Dart", "SQLite"],
+        feature: [
+            "Offline-first Storage",
+            "Date Grouping",
+            "Category Filtering",
+        ],
+        image: spendwiseImg,
+        link: {
+            demo: "",
+            github: "https://github.com/Neptsss/SpendWise"
         }
     }
 ];

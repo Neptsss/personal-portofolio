@@ -10,7 +10,7 @@ export default function Header() {
                         <span className="ml-1 animate-pulse text-teal-500">_</span>
 
                     </h1>
-                    <h2 className='md:text-2xl text-base text-gray-400 my-5' >Web & Mobile Developer</h2>
+                    <h2 className='md:text-2xl text-base text-gray-400 my-5' >Web & Mobile Development</h2>
                     <h2 className='md:text-2xl text-sm text-gray-400 mt-3' >Informatics Student focused on building modern web applications and mobile apps with clean, efficient code.</h2>
                 </div>
                 <div className="flex items-center gap-5 mt-10" data-aos="fade-up">
