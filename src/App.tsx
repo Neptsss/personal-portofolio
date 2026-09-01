@@ -10,6 +10,7 @@ import Projects from "./sections/Projects"
 import Skills from "./sections/Skills"
 import { BsRocket } from "react-icons/bs";
 import useSection from "./hooks/useSection";
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const cursorRef = useRef<HTMLDivElement | null>(null)
@@ -108,6 +109,8 @@ function App() {
           }
         }
       `}</style>
+
+      <Analytics/>
     </div>
   )
 }

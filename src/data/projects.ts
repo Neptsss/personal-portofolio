@@ -93,7 +93,7 @@ export const projects: Project[] = [
         type: "Website",
         title: "Currency Dashboard",
         slug: "currency_dashboard",
-        desc: "An internal financial tool designed to streamline currency exchange operations. I engineered the backend architecture, focusing on currency conversion logic and dynamic exchange rate calculations for consistent transaction processing.",
+        desc: "A specialized financial tool designed to streamline currency exchange operations. I engineered the backend architecture, focusing on currency conversion logic and dynamic exchange rate calculations for consistent transaction processing.",
         tech: ["PHP", "JavaScript", "MySQL", "Laravel", "TailwindCSS"],
         feature: [
             "Currency Conversion",
