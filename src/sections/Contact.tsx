@@ -2,7 +2,7 @@ import { useState, useRef,type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa"; 
 
-import Section from './Section';
+import Section from '../Components/Section';
 
 export default function Contact() {
     const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -12,9 +12,19 @@ export default function Contact() {
     const formRef = useRef<HTMLFormElement>(null);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+    const [isCopied, setIsCopied] = useState<boolean>(false);
+    const [honeypot, setHoneypot] = useState<string>('');
+
+
 
     const sendEmail = (e:FormEvent) => {
         e.preventDefault();
+
+        if(honeypot.length > 0){
+            setStatus('error');
+            return;
+        }
+
         setIsLoading(true);
         setStatus('idle');
 
@@ -32,6 +42,7 @@ export default function Contact() {
             })
         }
     }
+    
 
     return (
         <Section
@@ -48,7 +59,32 @@ export default function Contact() {
                         <div className="space-y-4 mb-8">
                             <div className="flex items-center text-gray-300">
                                 <FaEnvelope className="text-teal-400 mr-3 text-xl" />
-                                <span>neptscode@gmail.com</span>
+                                {(() => {
+                                    const user = "neptscode";
+                                    const domain = "gmail.com";
+                                    const emailAddress = `${user}@${domain}`;
+
+                                    const handleEmailClick = () => {
+                                        navigator.clipboard.writeText(emailAddress);
+                                        setIsCopied(true);
+
+                                        setTimeout(() => setIsCopied(false), 2000);
+                                    };
+
+                                    return (
+                                        <div className="flex items-center gap-3">
+                                            <a href={`mailto:${emailAddress}`} onClick={handleEmailClick} className="hover:text-teal-400 transition-colors" title="Click to copy & email"  >
+                                                {emailAddress}
+                                            </a>
+
+                                            {isCopied && (
+                                                <span className="text-xs text-teal-400 bg-teal-900/30 px-2 py-1 rounded-md transition-all">
+                                                    Copied!
+                                                </span>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
                             </div>
                            
                         </div>
@@ -69,7 +105,10 @@ export default function Contact() {
 
                     <div className="md:w-1/2 w-full bg-gray-800/50 p-6 rounded-lg border border-gray-700" data-aos="fade-left">
                         <form className="flex flex-col gap-4" ref={formRef} onSubmit={sendEmail}>
-
+                            <div style={{ display: 'none' }} aria-hidden="true">
+                                <input type="text" name="bot_field" value={honeypot}  onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off"
+                                />
+                            </div>
                             <div>
                                 <label className="text-sm text-gray-400 font-semibold">Name</label>
                                 <input type="text" name="user_name" required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Your Name" />

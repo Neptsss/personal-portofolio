@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { IoMenu, IoClose } from "react-icons/io5";
 
-function Navbar() {
+interface NavbarProps {
+    activeSection: string
+}
+
+function Navbar({ activeSection }: NavbarProps) {
     const [scroll, setScroll] = useState<boolean>(false);
     const [isMobile, setIsMobile] = useState<boolean>(false);
     const [openMenu, setOpenMenu] = useState<boolean>(false);
-    const [activeSection, setActiveSection] = useState<string>('');
 
     useEffect(() => {
         const handleScroll = () => {
@@ -29,37 +32,13 @@ function Navbar() {
         return () => window.removeEventListener('resize', handleResize)
     }, []);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
-        }, {
-            rootMargin: "-50% 0px -50% 0px"
-        });
 
-        const sections = ['about', 'projects', 'skills', 'contact'];
-
-        sections.forEach((id) => {
-            const element = document.getElementById(id);
-            if (element) observer.observe(element);
-        })
-
-        return () => {
-            sections.forEach((id) => {
-                const element = document.getElementById(id);
-                if (element) observer.observe(element);
-            })
-        }
-    }, [])
 
     const handleMenu = () => {
         setOpenMenu(!openMenu);
     };
 
-    const linkClass = (sectionName : string) => {
+    const linkClass = (sectionName: string) => {
         const isActive = activeSection === sectionName
         return `cursor-none duration-500 transition-all block ${isActive ? 'text-teal-400 font-bold scale-105' : 'text-gray-300 hover:text-teal-400 hover:font-semibold'}`
     }
@@ -85,8 +64,8 @@ function Navbar() {
                     :
                     <div className={`${scroll ? 'md:flex space-x-7 justify-center text-lg duration-300 transition-all' : 'hidden '} `}>
                         <a href="#about" className={linkClass('about')}>About</a>
-                        <a href="#projects" className={linkClass('projects')}>Projects</a>
                         <a href="#skills" className={linkClass('skills')}>Skills</a>
+                        <a href="#projects" className={linkClass('projects')}>Projects</a>
                         <a href="#contact" className={linkClass('contact')}>Contact</a>
                     </div>
                 }
@@ -95,8 +74,8 @@ function Navbar() {
                 ${openMenu && isMobile ? 'max-h-64 mt-4 opacity-100 py-4' : 'max-h-0 mt-0 opacity-0 py-0'}`} >
                 <div className='flex flex-col items-center space-y-4'>
                     <a href="#about" className={linkClass('about')}>About</a>
-                    <a href="#projects" className={linkClass('projects')}>Projects</a>
                     <a href="#skills" className={linkClass('skills')}>Skills</a>
+                    <a href="#projects" className={linkClass('projects')}>Projects</a>
                     <a href="#contact" className={linkClass('contact')}>Contact</a>
                 </div>
             </div>
