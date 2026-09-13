@@ -6,6 +6,7 @@ import kepegawaianImg from "../assets/image/project/kepegawaian.webp";
 import gudangImg from "../assets/image/project/gudang.webp";
 import currencyImg from "../assets/image/project/currency.webp";
 import spendwiseImg from "../assets/image/project/spendWise.webp";
+import bookingRestoImg from "../assets/image/project/booking_resto.webp";
 
 export const projects: Project[] = [
     {
@@ -139,7 +140,7 @@ export const projects: Project[] = [
             "Alphabetical Sorting",
             "Restaurant Booking",
         ],
-        image: spendwiseImg,
+        image: bookingRestoImg,
         link: {
             demo: "",
             github: "https://github.com/Neptsss/resturant_app"
