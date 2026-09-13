@@ -124,5 +124,25 @@ export const projects: Project[] = [
             demo: "",
             github: "https://github.com/Neptsss/SpendWise"
         }
+    },
+    {
+        id: 7,
+        type: "Mobile",
+        title: "Booking Resto",
+        slug: "booking-resto",
+        desc: "A restaurant booking mobile application that allows users to browse restaurants, view restaurant details, and make reservations. Users can register and log in using Firebase Authentication, while booking data is stored in Cloud Firestore.",
+        tech: ["Flutter", "Dart", "Firebase"],
+        feature: [
+            "User Authentication",
+            "Restaurant Data Search",
+            "Restaurant Data Filtering",
+            "Alphabetical Sorting",
+            "Restaurant Booking",
+        ],
+        image: spendwiseImg,
+        link: {
+            demo: "",
+            github: "https://github.com/Neptsss/resturant_app"
+        }
     }
 ];
