@@ -52,7 +52,7 @@ export default function Contact() {
 
                     <div className="md:w-1/2" data-aos="fade-right">
                         <h3 className="text-2xl font-bold text-white mb-4">Mari Terhubung! </h3>
-                        <p className="text-gray-300 text-justify mb-8 leading-relaxed">
+                        <p className="text-gray-300 text-left mb-8 leading-relaxed">
                             Terbuka untuk kesempatan magang, proyek freelance, maupun kolaborasi. Mari terhubung!
                         </p>
 
