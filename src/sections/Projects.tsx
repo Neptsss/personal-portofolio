@@ -25,7 +25,7 @@ type Project = {
 export default function Projects() {
     const [filter, setFilter] = useState("All")
     const [visibleProjects, setVisibleProjects] = useState(4);
-   
+
     const filteredProjects = filter === 'All' ? projects : projects.filter((project) => project.type === filter)
 
     const handleSeeMore = () => {
@@ -40,13 +40,13 @@ export default function Projects() {
 
     return (
         <Section
-            title='Projects'
+            title='Proyek'
             children={
                 <div>
                     <ul className='flex items-center gap-5 mb-10 justify-center'>
                         <li onClick={() => handleFilterProject('All')} className={`cursor-pointer px-4 py-3  rounded-md group transition-all duration-500  flex items-center gap-2 ${(filter === 'All' ? 'bg-gradient-to-r from-blue-600 to-teal-500  text-white border-none ' : 'text-teal-500  border border-teal-500 hover:bg-gradient-to-r from-blue-600 to-teal-500  hover:text-white hover:-translate-y-2  hover:border-none hover:shadow-md hover:shadow-teal-400/50')} `}>
                             <FaCode className={`md:block hidden duration-500 ${filter === 'All' ? 'text-white' : 'text-teal-500 group-hover:text-white'}`} />
-                            <p>All</p>
+                            <p>Semua</p>
                         </li>
                         <li onClick={() => handleFilterProject('Website')} className={`cursor-pointer px-4 py-3  rounded-md group transition-all duration-500  flex items-center gap-2 ${(filter === 'Website' ? 'bg-gradient-to-r from-blue-600 to-teal-500  text-white border-none ' : 'text-teal-500  border border-teal-500 hover:bg-gradient-to-r from-blue-600 to-teal-500  hover:text-white hover:-translate-y-2  hover:border-none hover:shadow-md hover:shadow-teal-400/50')} `}>
                             <CiGlobe className={`md:block hidden duration-500 ${filter === 'Website' ? 'text-white' : 'text-teal-500 group-hover:text-white'}`} />
@@ -77,17 +77,17 @@ export default function Projects() {
                                                     <p className='text-white md:text-2xl font-bold text-xl'>{item.title}</p>
                                                     <div className="flex items-center gap-3 md:mt-0 mt-5">
                                                         <CiGlobe className="md:text-xl text-base text-teal-500 " />
-                                                        <p className='md:text-xl text-base text-teal-500'>{item.type}</p>
+                                                        <p className='md:text-xl text-base text-teal-500'>{item.type === 'Website' ? 'Website' : 'Mobile'}</p>
                                                     </div>
                                                 </div>
                                                 <div className='text-white text-justify leading-8 mt-4 md:text-base text-sm'>
                                                     <p>{item.desc}</p>
                                                 </div>
                                                 <ul className="flex flex-wrap items-center gap-4 my-5 text-blue-500 md:text-base text-sm">
-                                                    {item.feature.map((feature, index)=> (
+                                                    {item.feature.map((feature, index) => (
                                                         <li key={index} className="text-sm flex items-center gap-4 after:content-['•'] last:after:hidden">{feature}</li>
                                                     ))}
-                                                  
+
                                                 </ul>
                                                 <ul className="flex items-center gap-4 my-5 flex-wrap ">
                                                     {item.tech.map((tech, index) => (
@@ -99,7 +99,7 @@ export default function Projects() {
                                                         <div className='mt-auto flex items-center text-white gap-10  border-t-1 pt-4 border-gray-400'>
                                                             {item.link.demo && (
                                                                 <div className='flex items-center gap-2 group '>
-                                                                    <a href={item.link.demo} target='_blank' className='block group-hover:text-teal-400 duration-500 group-hover:font-semibold md:lg:xl:text-base text-sm'>View Website</a>
+                                                                    <a href={item.link.demo} target='_blank' className='block group-hover:text-teal-400 duration-500 group-hover:font-semibold md:lg:xl:text-base text-sm'>Lihat Situs Web</a>
                                                                     <span className='hidden md:block'>
                                                                         <FontAwesomeIcon
                                                                             icon={faUpRightFromSquare}
@@ -110,7 +110,7 @@ export default function Projects() {
                                                             )}
                                                             {item.link.github && (
                                                                 <div className='flex items-center gap-2 group '>
-                                                                    <a href={item.link.github} target='_blank' className='block group-hover:text-teal-400 duration-500 group-hover:font-semibold md:lg:xl:text-base text-sm'>View Repository</a>
+                                                                    <a href={item.link.github} target='_blank' className='block group-hover:text-teal-400 duration-500 group-hover:font-semibold md:lg:xl:text-base text-sm'>Lihat Repositori</a>
                                                                     <span className='hidden md:block'>
                                                                         <FontAwesomeIcon
                                                                             icon={faGithub}
@@ -131,7 +131,7 @@ export default function Projects() {
                                     pathTitle='projects'
                                     children={
                                         <>
-                                            <p className="text-white text-center">No projects found</p>
+                                            <p className="text-white text-center">Proyek tidak ditemukan</p>
                                         </>
                                     }
                                 />
@@ -141,7 +141,7 @@ export default function Projects() {
                     </div>
                     {
                         (filteredProjects.length > 4 && visibleProjects <= filteredProjects.length) && (
-                            <button className='text-center text-white block mt-10 sm:w-1/2 md:w-1/2 xl:w-1/4 mx-auto bg-gradient-to-r from-blue-600 to-teal-500  px-6 py-3 rounded-md transition-all hover:-translate-y-2 hover:shadow-md hover:shadow-teal-400/50 duration-500 hover:font-semibold' onClick={handleSeeMore} >See More Projects</button>
+                            <button className='text-center text-white block mt-10 sm:w-1/2 md:w-1/2 xl:w-1/4 mx-auto bg-gradient-to-r from-blue-600 to-teal-500  px-6 py-3 rounded-md transition-all hover:-translate-y-2 hover:shadow-md hover:shadow-teal-400/50 duration-500 hover:font-semibold' onClick={handleSeeMore} >Lihat Proyek Lainnya</button>
                         )
                     }
                 </div>

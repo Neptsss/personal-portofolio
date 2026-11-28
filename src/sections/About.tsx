@@ -11,11 +11,11 @@ export default function About({ activeSection }: AboutProps) {
     const { isDone, displayText, isTyping } = useTypeWriter({
         text: "cat about.txt",
         speed: 150,
-        delay: 600, enabled: activeSection === 'about', 
+        delay: 600, enabled: activeSection === 'about',
     })
     return (
         <Section
-            title='About'
+            title='Tentang'
             children={
                 <div className="md:max-w-5xl md:mx-auto">
                     <TerminalCard
@@ -25,8 +25,7 @@ export default function About({ activeSection }: AboutProps) {
                                 <div className={`grid transition-all duration-300 ease-in-out ${isDone ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                                     <div className='overflow-hidden'>
                                         <p className='text-white text-left leading-relaxed text-sm md:text-base '>
-                                            I am an Informatics student passionate about software development, with a particular interest in web and mobile development. I enjoy turning ideas into practical applications and learning through hands-on projects. With experience in web development, I continue to build my skills in both web and mobile development while exploring new technologies and looking for new problems to solve.
-
+                                            Mahasiswa S1 Informatika yang berfokus pada pengembangan aplikasi mobile. Berangkat dari pengalaman sebagai website developer, memahami cara sebuah sistem bekerja dari sisi data hingga tampilan, dan kini mengembangkannya ke dunia mobile.
                                         </p>
                                     </div>
                                 </div>

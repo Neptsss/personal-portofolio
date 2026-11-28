@@ -8,6 +8,8 @@ import Header from "./sections/Header"
 import Navbar from "./Components/Navbar"
 import Projects from "./sections/Projects"
 import Skills from "./sections/Skills"
+import Experience from "./sections/Experience"
+import Certificates from "./sections/Certificates"
 import { BsRocket } from "react-icons/bs";
 import useSection from "./hooks/useSection";
 import { Analytics } from '@vercel/analytics/react';
@@ -70,6 +72,8 @@ function App() {
       <Header />
       <About activeSection={activeSection} />
       <Skills activeSection={activeSection} />
+      <Experience />
+      <Certificates />
       <Projects />
       <Contact />
       <Footer />

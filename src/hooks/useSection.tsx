@@ -12,7 +12,7 @@ export default function useSection() {
         }, {
             rootMargin: "-50% 0px -50% 0px"
         });
-        const sections = ['about', 'skills', 'projects', 'contact'];
+        const sections = ['about', 'skills', 'experience', 'certificates', 'projects', 'contact'];
 
         sections.forEach((id) => {
             const element = document.getElementById(id);

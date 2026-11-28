@@ -12,7 +12,7 @@ export default function Skills({ activeSection }: SkillsProps) {
 
   return (
     <Section
-      title="Skills"
+      title="Keahlian"
       children={
         <div className="grid md:grid-cols-2 grid-cols-1 content-stretch gap-8">
           {

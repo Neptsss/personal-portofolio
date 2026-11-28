@@ -11,17 +11,55 @@ import bookingRestoImg from "../assets/image/project/booking_resto.webp";
 export const projects: Project[] = [
     {
         id: 1,
+        type: "Mobile",
+        title: "SpendWise",
+        slug: "spendwise",
+        desc: "Aplikasi pencatat keuangan pribadi yang mengutamakan penggunaan offline untuk memantau pemasukan dan pengeluaran harian. Dirancang dengan fokus pada UI/UX yang nyaman, pengelompokan tanggal, filter kategori dinamis, dan pengelolaan data lokal menggunakan SQLite.",
+        tech: ["Flutter", "Dart", "SQLite"],
+        feature: [
+            "Penyimpanan offline",
+            "Pengelompokan Tanggal",
+            "Filter Kategori",
+        ],
+        image: spendwiseImg,
+        link: {
+            demo: "",
+            github: "https://github.com/Neptsss/SpendWise"
+        }
+    },
+    {
+        id: 2,
+        type: "Mobile",
+        title: "Booking Resto",
+        slug: "booking-resto",
+        desc: "Aplikasi pemesanan restoran yang memungkinkan pengguna menjelajahi restoran, melihat detail, dan membuat reservasi. Pengguna dapat mendaftar dan masuk melalui Firebase Authentication, sementara data pemesanan disimpan di Cloud Firestore.",
+        tech: ["Flutter", "Dart", "Firebase"],
+        feature: [
+            "Autentikasi Pengguna",
+            "Pencarian Restoran",
+            "Filter Restoran",
+            "Pengurutan Alfabetis",
+            "Pemesanan Restoran",
+        ],
+        image: bookingRestoImg,
+        link: {
+            demo: "",
+            github: "https://github.com/Neptsss/resturant_app"
+        },
+    },
+    {
+        id: 3,
         type: "Website",
-        title: "Archive Management",
+        title: "Manajemen Arsip",
         slug: "archive_management",
-        desc: "An internal archiving system designed to streamline document workflows. The platform manages digital records through CRUD operations, automated deadline tracking, and dynamic Excel exports with date and criteria-based filtering.",
+        desc: "Sistem pengarsipan internal untuk menyederhanakan alur kerja penyimpanan dokumen. Platform ini mengelola arsip digital melalui operasi CRUD, pelacakan tenggat otomatis, serta ekspor Excel dinamis dengan filter tanggal dan kriteria dokumen.",
         tech: ["PHP", "JavaScript", "MySQL", "Laravel", "TailwindCSS"],
         feature: [
-            "Document Management",
-            "CRUD Operations",
-            "Deadline Tracking",
-            "Excel Export",
-            "Data Filtering"
+            "Pengelolaan Dokumen",
+            "Operasi CRUD",
+            "Pelacakan Tenggat",
+            "Ekspor Excel",
+            "Penyaringan Data"
         ],
         image: archiveImg,
         link: {
@@ -31,16 +69,16 @@ export const projects: Project[] = [
     },
 
     {
-        id: 2,
+        id: 4,
         type: "Website",
         title: "Paradise Massage",
         slug: "paradise_massage",
-        desc: "A responsive business profile web application developed to establish a strong online presence for a local wellness service. The platform is optimized for local search visibility (SEO) and designed with an intuitive interface to streamline customer inquiries.",
+        desc: "Aplikasi profil bisnis responsif untuk menyebarkan jangkauan layanan kebugaran lokal. Platform ini dioptimalkan agar mudah ditemukan melalui pencarian lokal (SEO) dan memiliki antarmuka intuitif untuk memudahkan pelanggan.",
         tech: ["JavaScript", "TailwindCSS", "React.js"],
         feature: [
-            "Responsive Design",
-            "SEO Optimization",
-            "Contact Integration",
+            "Desain Responsif",
+            "Optimasi SEO",
+            "Integrasi Kontak",
         ],
         image: paradiseImg,
         link: {
@@ -50,17 +88,17 @@ export const projects: Project[] = [
     },
 
     {
-        id: 3,
+        id: 5,
         type: "Website",
-        title: "Employee Management",
+        title: "Manajemen Karyawan",
         slug: "employee_management",
-        desc: "A collaborative internal HR system for managing personnel workflows and operational roles. I architected the database schema and engineered the backend logic for employee registration, ensuring seamless integration with the frontend client developed by the team.",
+        desc: "Merancang skema basis data dan logika backend untuk pendaftaran karyawan, serta memastikan integrasi dengan frontend yang dikembangkan tim.",
         tech: ["PHP", "JavaScript", "MySQL", "CodeIgniter", "Bootstrap"],
         feature: [
-            "Employee Management",
-            "CRUD Operations",
-            "Registration Forms",
-            "Backend Development"
+            "Pengelolaan Karyawan",
+            "Operasi CRUD",
+            "Formulir Pendaftaran",
+            "Pengembangan Backend"
         ],
         image: kepegawaianImg,
         link: {
@@ -70,17 +108,17 @@ export const projects: Project[] = [
     },
 
     {
-        id: 4,
+        id: 6,
         type: "Website",
-        title: "Warehouse Management",
+        title: "Manajemen Gudang",
         slug: "warehouse_management",
-        desc: "An inventory and resource tracking system developed for an educational institution. My role focused on optimizing the existing architecture and implementing missing backend functionality to deliver a seamless end-to-end workflow.",
+        desc: "Sistem inventaris sekolah yang digunakan untuk melacak penyimpanan barang dan anggaran yang digunakan dalam pembelian barang tersebut. Berfokus dalam membangun CRUD barang, database, QR code barang, dan hak akses pengguna pada sistem inventaris sekolah.",
         tech: ["PHP", "JavaScript", "Laravel", "Bootstrap"],
         feature: [
-            "Inventory Management",
-            "Budget Tracking",
-            "CRUD Operations",
-            "System Optimization"
+            "Pengelolaan Inventaris",
+            "Pelacakan Anggaran",
+            "Operasi CRUD",
+            "Pengelolaan Hak Akses"
         ],
         image: gudangImg,
         link: {
@@ -90,16 +128,16 @@ export const projects: Project[] = [
     },
 
     {
-        id: 5,
+        id: 7,
         type: "Website",
-        title: "Currency Dashboard",
+        title: "Dasbor Mata Uang",
         slug: "currency_dashboard",
-        desc: "A specialized financial tool designed to streamline currency exchange operations. I engineered the backend architecture, focusing on currency conversion logic and dynamic exchange rate calculations for consistent transaction processing.",
+        desc: "Aplikasi untuk mencatat nota transaksi dan mengonversi nilai antar mata uang. Aplikasi ini membantu untuk mencatat transaksi serta menghitung hasil konversi berdasarkan kurs yang berlaku.",
         tech: ["PHP", "JavaScript", "MySQL", "Laravel", "TailwindCSS"],
         feature: [
-            "Currency Conversion",
-            "Exchange Rate Calculation",
-            "Backend Development",
+            "Pencatatan Nota Transaksi",
+            "Konversi Mata Uang",
+            "Perhitungan Kurs",
         ],
         image: currencyImg,
         link: {
@@ -108,42 +146,5 @@ export const projects: Project[] = [
         }
     },
 
-    {
-        id: 6,
-        type: "Mobile",
-        title: "SpendWise",
-        slug: "spendwise",
-        desc: "A clean, offline-first personal finance tracker built to monitor daily income and expenses. Developed with a strong focus on seamless UI/UX, featuring smart date grouping, dynamic category filtering, and local data management using SQLite.",
-        tech: ["Flutter", "Dart", "SQLite"],
-        feature: [
-            "Offline-first Storage",
-            "Date Grouping",
-            "Category Filtering",
-        ],
-        image: spendwiseImg,
-        link: {
-            demo: "",
-            github: "https://github.com/Neptsss/SpendWise"
-        }
-    },
-    {
-        id: 7,
-        type: "Mobile",
-        title: "Booking Resto",
-        slug: "booking-resto",
-        desc: "A restaurant booking mobile application that allows users to browse restaurants, view restaurant details, and make reservations. Users can register and log in using Firebase Authentication, while booking data is stored in Cloud Firestore.",
-        tech: ["Flutter", "Dart", "Firebase"],
-        feature: [
-            "User Authentication",
-            "Restaurant Data Search",
-            "Restaurant Data Filtering",
-            "Alphabetical Sorting",
-            "Restaurant Booking",
-        ],
-        image: bookingRestoImg,
-        link: {
-            demo: "",
-            github: "https://github.com/Neptsss/resturant_app"
-        }
-    }
+
 ];

@@ -1,6 +1,6 @@
-import { useState, useRef,type FormEvent } from 'react';
+import { useState, useRef, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
-import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa"; 
+import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
 
 import Section from '../Components/Section';
 
@@ -17,10 +17,10 @@ export default function Contact() {
 
 
 
-    const sendEmail = (e:FormEvent) => {
+    const sendEmail = (e: FormEvent) => {
         e.preventDefault();
 
-        if(honeypot.length > 0){
+        if (honeypot.length > 0) {
             setStatus('error');
             return;
         }
@@ -28,39 +28,39 @@ export default function Contact() {
         setIsLoading(true);
         setStatus('idle');
 
-        if(formRef.current){
+        if (formRef.current) {
             emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY)
-            .then(()=> {
-                setStatus('success');
-                setIsLoading(false);
-                if(formRef.current) formRef.current.reset();
+                .then(() => {
+                    setStatus('success');
+                    setIsLoading(false);
+                    if (formRef.current) formRef.current.reset();
 
-                setTimeout(()=> setStatus('idle'), 3000);
-            }, ()=> {
-                setStatus('error');
-                setIsLoading(false);
-            })
+                    setTimeout(() => setStatus('idle'), 3000);
+                }, () => {
+                    setStatus('error');
+                    setIsLoading(false);
+                })
         }
     }
-    
+
 
     return (
         <Section
-            title='Contact'
+            title='Kontak'
             children={
                 <div className="flex flex-col md:flex-row gap-10 mt-10 items-start overflow-hidden">
 
                     <div className="md:w-1/2" data-aos="fade-right">
-                        <h3 className="text-2xl font-bold text-white mb-4">Let's Connect! </h3>
+                        <h3 className="text-2xl font-bold text-white mb-4">Mari Terhubung! </h3>
                         <p className="text-gray-300 text-justify mb-8 leading-relaxed">
-                            Amidst my busy academic schedule, I am always enthusiastic about taking on new challenges through freelance projects. If you have a project idea to develop together or simply want to chat, let's connect!
+                            Terbuka untuk kesempatan magang, proyek freelance, maupun kolaborasi. Mari terhubung!
                         </p>
 
                         <div className="space-y-4 mb-8">
                             <div className="flex items-center text-gray-300">
                                 <FaEnvelope className="text-teal-400 mr-3 text-xl" />
                                 {(() => {
-                                    const user = "neptscode";
+                                    const user = "novalputraasmara2511";
                                     const domain = "gmail.com";
                                     const emailAddress = `${user}@${domain}`;
 
@@ -73,23 +73,23 @@ export default function Contact() {
 
                                     return (
                                         <div className="flex items-center gap-3">
-                                            <a href={`mailto:${emailAddress}`} onClick={handleEmailClick} className="hover:text-teal-400 transition-colors" title="Click to copy & email"  >
+                                            <a href={`mailto:${emailAddress}`} onClick={handleEmailClick} className="hover:text-teal-400 transition-colors" title="Klik untuk menyalin alamat email">
                                                 {emailAddress}
                                             </a>
 
                                             {isCopied && (
                                                 <span className="text-xs text-teal-400 bg-teal-900/30 px-2 py-1 rounded-md transition-all">
-                                                    Copied!
+                                                    Tersalin!
                                                 </span>
                                             )}
                                         </div>
                                     );
                                 })()}
                             </div>
-                           
+
                         </div>
 
-                   
+
                         <div className="flex gap-4">
                             <a href="https://github.com/neptsss" target="_blank" className="p-3 bg-gray-800 rounded-full text-white hover:bg-teal-500 hover:-translate-y-1 transition-all duration-300">
                                 <FaGithub size={20} />
@@ -106,33 +106,33 @@ export default function Contact() {
                     <div className="md:w-1/2 w-full bg-gray-800/50 p-6 rounded-lg border border-gray-700" data-aos="fade-left">
                         <form className="flex flex-col gap-4" ref={formRef} onSubmit={sendEmail}>
                             <div style={{ display: 'none' }} aria-hidden="true">
-                                <input type="text" name="bot_field" value={honeypot}  onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off"
+                                <input type="text" name="bot_field" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off"
                                 />
                             </div>
                             <div>
-                                <label className="text-sm text-gray-400 font-semibold">Name</label>
-                                <input type="text" name="user_name" required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Your Name" />
+                                <label className="text-sm text-gray-400 font-semibold">Nama</label>
+                                <input type="text" name="user_name" required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Nama Anda" />
                             </div>
 
                             <div>
-                                <label className="text-sm text-gray-400 font-semibold">Email</label>
+                                <label className="text-sm text-gray-400 font-semibold">Alamat Email</label>
                                 <input type="email" name="user_email" required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="email@domain.com" />
                             </div>
 
                             <div>
-                                <label className="text-sm text-gray-400 font-semibold">Message</label>
-                                <textarea name="message" rows={4} required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Write your message here..."></textarea>
+                                <label className="text-sm text-gray-400 font-semibold">Pesan</label>
+                                <textarea name="message" rows={4} required className="mt-1 w-full bg-gray-900 text-white rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all" placeholder="Tulis pesan Anda di sini..."></textarea>
                             </div>
 
                             <button
                                 type="submit"
                                 className={`mt-2 py-3 px-6 rounded-md text-white font-bold bg-gradient-to-r from-blue-600 to-teal-500 hover:shadow-lg hover:shadow-teal-500/30 transition-all ${isLoading ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-1'}`}
                             >
-                                {isLoading ? 'Sending...' : 'Send Message '}
+                                {isLoading ? 'Mengirim...' : 'Kirim Pesan '}
                             </button>
 
-                            {status === 'success' && <p className="text-green-400 text-sm mt-2"> Message sent successfully ! Thank you.</p>}
-                            {status === 'error' && <p className="text-red-400 text-sm mt-2"> Failed to send message.Please try again.</p>}
+                            {status === 'success' && <p className="text-green-400 text-sm mt-2"> Pesan berhasil dikirim! Terima kasih.</p>}
+                            {status === 'error' && <p className="text-red-400 text-sm mt-2"> Pesan gagal dikirim. Silakan coba lagi.</p>}
                         </form>
                     </div>
 

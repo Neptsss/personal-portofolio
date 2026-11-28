@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { IoMenu, IoClose } from "react-icons/io5";
 
 interface NavbarProps {
@@ -63,20 +63,24 @@ function Navbar({ activeSection }: NavbarProps) {
 
                     :
                     <div className={`${scroll ? 'md:flex space-x-7 justify-center text-lg duration-300 transition-all' : 'hidden '} `}>
-                        <a href="#about" className={linkClass('about')}>About</a>
-                        <a href="#skills" className={linkClass('skills')}>Skills</a>
-                        <a href="#projects" className={linkClass('projects')}>Projects</a>
-                        <a href="#contact" className={linkClass('contact')}>Contact</a>
+                        <a href="#about" className={linkClass('about')}>Tentang</a>
+                        <a href="#skills" className={linkClass('skills')}>Keahlian</a>
+                        <a href="#experience" className={linkClass('experience')}>Pengalaman</a>
+                        <a href="#certificates" className={linkClass('certificates')}>Sertifikat</a>
+                        <a href="#projects" className={linkClass('projects')}>Proyek</a>
+                        <a href="#contact" className={linkClass('contact')}>Kontak</a>
                     </div>
                 }
             </div>
             <div className={`absolute left-0 right-0 mx-auto w-[90%]  backdrop-blur-xl rounded-2xl shadow-lg border border-gray-800 transition-all duration-500 overflow-hidden 
-                ${openMenu && isMobile ? 'max-h-64 mt-4 opacity-100 py-4' : 'max-h-0 mt-0 opacity-0 py-0'}`} >
+                ${openMenu && isMobile ? 'max-h-96 mt-4 opacity-100 py-4' : 'max-h-0 mt-0 opacity-0 py-0'}`} >
                 <div className='flex flex-col items-center space-y-4'>
-                    <a href="#about" className={linkClass('about')}>About</a>
-                    <a href="#skills" className={linkClass('skills')}>Skills</a>
-                    <a href="#projects" className={linkClass('projects')}>Projects</a>
-                    <a href="#contact" className={linkClass('contact')}>Contact</a>
+                    <a href="#about" className={linkClass('about')}>Tentang</a>
+                    <a href="#skills" className={linkClass('skills')}>Keahlian</a>
+                    <a href="#experience" className={linkClass('experience')}>Pengalaman</a>
+                    <a href="#certificates" className={linkClass('certificates')}>Sertifikat</a>
+                    <a href="#projects" className={linkClass('projects')}>Proyek</a>
+                    <a href="#contact" className={linkClass('contact')}>Kontak</a>
                 </div>
             </div>
         </nav>
@@ -84,3 +88,4 @@ function Navbar({ activeSection }: NavbarProps) {
 }
 
 export default Navbar
+

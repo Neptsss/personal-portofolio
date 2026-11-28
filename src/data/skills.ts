@@ -20,7 +20,7 @@ export const skillList: Skill[] = [
         type: 'database',
         speed: 200,
         delay: 570,
-        skills: ["MySQL"]
+        skills: ["MySQL", "SQLite"]
     },
     {
         type: 'mobile',
